@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentaFácil - Gestión de Flota</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 Sistema de Gestión "RentaFácil"</h1>
+        
+        <div class="card">
+            <h2 id="form-title">Registrar Nuevo Vehículo</h2>
+            <form id="vehiculo-form">
+                <input type="hidden" id="vehiculoId">
+                
+                <div class="form-group">
+                    <label for="modelo">Modelo:</label>
+                    <input type="text" id="modelo" required minlength="3" maxlength="100" placeholder="Ej. Toyota Corolla 2024">
+                </div>
+                
+                <div class="form-group">
+                    <label for="categoria">Categoría:</label>
+                    <input type="text" id="categoria" required placeholder="Ej. Sedán, SUV, Pickup">
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcion">Descripción (Opcional):</label>
+                    <textarea id="descripcion" maxlength="255" placeholder="Detalles del vehículo..."></textarea>
+                </div>
+                
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="precioPorDia">Precio por Día ($):</label>
+                        <input type="number" id="precioPorDia" step="0.01" required min="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="unidadesDisponibles">Unidades Disponibles:</label>
+                        <input type="number" id="unidadesDisponibles" required min="0">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" id="btn-submit" class="btn btn-primary">Guardar Vehículo</button>
+                    <button type="button" id="btn-cancelar" class="btn btn-secondary" style="display: none;" onclick="limpiarFormulario()">Cancelar Edición</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card search-box">
+            <h2>🔍 Buscar Vehículo por ID</h2>
+            <div class="search-container">
+                <input type="number" id="buscar-id" placeholder="Ingrese el ID del vehículo">
+                <button onclick="buscarPorId()" class="btn btn-info">Buscar</button>
+                <button onclick="listarTodos()" class="btn btn-secondary">Mostrar Todos</button>
+            </div>
+            <div id="resultado-busqueda" class="search-result"></div>
+        </div>
+
+        <div class="card">
+            <h2>📋 Flota de Vehículos Registrados</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Modelo</th>
+                            <th>Categoría</th>
+                            <th>Descripción</th>
+                            <th>Precio/Día</th>
+                            <th>Disponibles</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="vehiculos-tabla-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
